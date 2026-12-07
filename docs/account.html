@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhoneFixTool — Login / Create account</title>
+<meta name="description" content="Log in or create your PhoneFixTool account with your Gmail. 7-day free trial, 4,516 supported models.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .auth-wrap { max-width: 520px; margin: 0 auto; padding: 56px 5vw 80px; }
+  .auth-card {
+    background: linear-gradient(180deg, rgba(20,44,84,.8), rgba(10,24,52,.8));
+    border: 1px solid rgba(0,150,255,.32); border-radius: 24px; padding: 40px 36px;
+    box-shadow: 0 30px 90px rgba(0,120,255,.25);
+  }
+  .auth-card h1 { font-size: 36px; text-align: center; margin-bottom: 8px; }
+  .auth-sub { text-align: center; color: #a9c2e2; font-size: 17px; margin-bottom: 28px; line-height: 1.6; }
+  .tabs { display: flex; background: rgba(4,10,24,.7); border: 1px solid rgba(0,150,255,.3);
+    border-radius: 14px; padding: 5px; margin-bottom: 28px; }
+  .tab { flex: 1; text-align: center; padding: 13px 6px; border-radius: 10px; cursor: pointer;
+    font-weight: 800; font-size: 17px; color: #9db9dd; border: none; background: none; }
+  .tab.active { background: linear-gradient(90deg,#0077ff,#00beff); color: #00101f; }
+  label { display: block; font-weight: 700; font-size: 16px; margin: 18px 0 8px; color: #d7e6fa; }
+  input {
+    width: 100%; padding: 16px 20px; border-radius: 14px; font-size: 18px;
+    border: 1px solid rgba(0,190,255,.45); background: #040a18; color: #fff;
+  }
+  input:focus { outline: 2px solid #00beff; }
+  .code-row { display: flex; gap: 12px; }
+  .code-row input { flex: 1; letter-spacing: 4px; text-align: center; font-weight: 800; }
+  .btn-send {
+    flex: none; padding: 0 22px; border-radius: 14px; cursor: pointer;
+    background: rgba(0,230,180,.12); border: 1px solid rgba(0,230,180,.6);
+    color: #00e6b4; font-weight: 800; font-size: 16px;
+  }
+  .btn-main {
+    width: 100%; margin-top: 30px; padding: 18px; border: none; cursor: pointer;
+    border-radius: 14px; background: linear-gradient(90deg,#0077ff,#00beff);
+    color: #00101f; font-weight: 900; font-size: 20px;
+    box-shadow: 0 12px 38px rgba(0,150,255,.5);
+  }
+  .btn-main:disabled { opacity: .55; cursor: wait; }
+  .msg { margin-top: 20px; padding: 15px 20px; border-radius: 14px; font-size: 17px;
+    line-height: 1.55; display: none; }
+  .msg.ok { display: block; background: rgba(0,230,180,.12); border: 1px solid rgba(0,230,180,.55); color: #7dffd9; }
+  .msg.err { display: block; background: rgba(255,95,109,.12); border: 1px solid rgba(255,95,109,.55); color: #ffb3ba; }
+  .forgot { text-align: center; margin-top: 22px; }
+  .forgot a { color: #00beff; font-weight: 700; font-size: 16px; cursor: pointer; }
+  .back { text-align: center; margin-top: 26px; }
+  .back a { color: #9db9dd; font-size: 16px; font-weight: 600; }
+  .acct-line { display: flex; justify-content: space-between; gap: 16px; padding: 14px 4px;
+    border-bottom: 1px solid rgba(0,150,255,.18); font-size: 17px; }
+  .acct-line span { color: #8fa9cc; } .acct-line b { color: #ebf4ff; text-align: right; word-break: break-all; }
+  .btn-logout {
+    width: 100%; margin-top: 18px; padding: 16px; cursor: pointer; border-radius: 14px;
+    background: none; border: 2px solid rgba(255,95,109,.55); color: #ffb3ba;
+    font-weight: 800; font-size: 18px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="logo-ring"><img src="assets/logo.png" alt="PhoneFixTool logo" class="brand-logo"></span>
+    <span>Phone<span class="gold">Fix</span>Tool</span>
+  </a>
+  <nav>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="index.html#models">Supported Models</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn-download-small" href="https://github.com/qadarimobilesoftware/phonefixtool/releases/tag/v1.0.4.3">Download</a>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth-card">
+
+    <!-- Logged-in account panel -->
+    <div id="panel-account" class="hidden">
+      <h1>My Account</h1>
+      <p class="auth-sub">Welcome back 👋</p>
+      <div class="acct-line"><span>Gmail</span><b id="acct-email">—</b></div>
+      <div class="acct-line"><span>Member since</span><b id="acct-created">—</b></div>
+      <div class="acct-line"><span>Free trial</span><b>7 days — in the tool</b></div>
+      <a class="btn-main" style="display:block;text-align:center;text-decoration:none"
+         href="https://github.com/qadarimobilesoftware/phonefixtool/releases/tag/v1.0.4.3">⬇ Download PhoneFixTool v1.0.4.3</a>
+      <a class="btn-main" style="display:block;text-align:center;text-decoration:none;background:#25d366;box-shadow:0 12px 36px rgba(37,211,102,.4)"
+         href="https://wa.me/93708570025">💬 Buy license on WhatsApp</a>
+      <button class="btn-logout" id="btn-logout">Log out</button>
+    </div>
+
+    <!-- Login / Create / Forgot -->
+    <div id="panel-auth">
+      <h1 id="auth-title">Welcome</h1>
+      <p class="auth-sub">Your PhoneFixTool account — same Gmail as in the tool.</p>
+      <div class="tabs">
+        <button class="tab active" id="tab-login">Log in</button>
+        <button class="tab" id="tab-register">Create account</button>
+      </div>
+
+      <label for="email">Gmail</label>
+      <input type="email" id="email" placeholder="you@gmail.com" autocomplete="email">
+
+      <div id="code-block" class="hidden">
+        <label for="code">Email code</label>
+        <div class="code-row">
+          <input type="text" id="code" placeholder="123456" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+          <button class="btn-send" id="btn-send" type="button">Send code</button>
+        </div>
+      </div>
+
+      <label for="password" id="password-label">Password</label>
+      <input type="password" id="password" placeholder="Your password" autocomplete="current-password">
+
+      <button class="btn-main" id="btn-submit">Log in</button>
+      <div class="msg" id="msg"></div>
+      <p class="forgot" id="forgot-row"><a id="link-forgot">Forgot password?</a></p>
+    </div>
+
+  </div>
+  <p class="back"><a href="index.html">← Back to PhoneFixTool home</a></p>
+</main>
+
+<footer>
+  <p>PhoneFixTool v1.0.4.3 · © 2026 Qadari Mobile Software · Android only · 4,516 supported models</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://script.google.com/macros/s/AKfycbwdno4zUfi78-9kQ5y_ZRgvu8-XwYQdFIn5nIW_gSmlSMy4YJ_y5AL7-Vk9EJkJQ48/exec";
+  var mode = "login"; // login | register | reset
+  var $ = function (id) { return document.getElementById(id); };
+  var msg = $("msg");
+
+  function showMsg(text, ok) {
+    msg.textContent = text;
+    msg.className = "msg " + (ok ? "ok" : "err");
+  }
+  function clearMsg() { msg.className = "msg"; msg.textContent = ""; }
+
+  function setMode(m) {
+    mode = m;
+    clearMsg();
+    $("tab-login").classList.toggle("active", m === "login");
+    $("tab-register").classList.toggle("active", m === "register");
+    $("code-block").classList.toggle("hidden", m === "login");
+    $("forgot-row").classList.toggle("hidden", m !== "login");
+    $("password").setAttribute("autocomplete",
+      m === "login" ? "current-password" : "new-password");
+    if (m === "login") {
+      $("auth-title").textContent = "Welcome back";
+      $("password-label").textContent = "Password";
+      $("btn-submit").textContent = "Log in";
+    } else if (m === "register") {
+      $("auth-title").textContent = "Create account";
+      $("password-label").textContent = "Choose a password (6+ characters)";
+      $("btn-submit").textContent = "Create my account";
+    } else {
+      $("auth-title").textContent = "Reset password";
+      $("password-label").textContent = "New password (6+ characters)";
+      $("btn-submit").textContent = "Set new password";
+    }
+  }
+  $("tab-login").onclick = function () { setMode("login"); };
+  $("tab-register").onclick = function () { setMode("register"); };
+  $("link-forgot").onclick = function () { setMode("reset"); };
+
+  function callApi(payload) {
+    return fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); });
+  }
+
+  $("btn-send").onclick = function () {
+    var email = $("email").value.trim().toLowerCase();
+    if (!/@gmail\.com$/.test(email)) {
+      showMsg("Enter your Gmail address first (ending in @gmail.com).", false);
+      return;
+    }
+    var btn = $("btn-send");
+    btn.disabled = true; btn.textContent = "Sending…";
+    callApi({ action: "send", email: email }).then(function (res) {
+      if (res.ok) {
+        showMsg("Code sent to " + email + " — check your inbox (and Spam). It works for 10 minutes.", true);
+      } else {
+        showMsg(res.error || "Could not send the code. Try again.", false);
+      }
+    }).catch(function () {
+      showMsg("Network problem — check your internet and try again.", false);
+    }).finally(function () {
+      btn.disabled = false; btn.textContent = "Send code";
+    });
+  };
+
+  function showAccount(email, created) {
+    $("panel-auth").classList.add("hidden");
+    $("panel-account").classList.remove("hidden");
+    $("acct-email").textContent = email;
+    $("acct-created").textContent = created
+      ? new Date(created).toLocaleDateString("en-GB",
+          { day: "numeric", month: "long", year: "numeric" })
+      : "—";
+  }
+
+  $("btn-submit").onclick = function () {
+    var email = $("email").value.trim().toLowerCase();
+    var password = $("password").value;
+    var code = $("code").value.trim();
+    if (!/@gmail\.com$/.test(email)) {
+      showMsg("Enter your Gmail address (ending in @gmail.com).", false); return;
+    }
+    if (password.length < 6) {
+      showMsg("Password must be at least 6 characters.", false); return;
+    }
+    if (mode !== "login" && code.length !== 6) {
+      showMsg("Enter the 6-digit code from your email. Press “Send code” first if you have no code.", false);
+      return;
+    }
+    var btn = $("btn-submit");
+    btn.disabled = true; btn.textContent = "Please wait…";
+    var payload = { action: mode, email: email, password: password };
+    if (mode !== "login") payload.code = code;
+    callApi(payload).then(function (res) {
+      if (res.ok) {
+        localStorage.setItem("pft_account",
+          JSON.stringify({ email: email, created: res.created || new Date().toISOString() }));
+        showAccount(email, res.created);
+      } else {
+        showMsg(res.error || "Something went wrong. Try again.", false);
+      }
+    }).catch(function () {
+      showMsg("Network problem — check your internet and try again.", false);
+    }).finally(function () {
+      btn.disabled = false;
+      setMode(mode); // restores button label
+    });
+  };
+
+  $("btn-logout").onclick = function () {
+    localStorage.removeItem("pft_account");
+    $("panel-account").classList.add("hidden");
+    $("panel-auth").classList.remove("hidden");
+    setMode("login");
+  };
+
+  // Already logged in on this device?
+  try {
+    var saved = JSON.parse(localStorage.getItem("pft_account") || "null");
+    if (saved && saved.email) showAccount(saved.email, saved.created);
+  } catch (e) { /* ignore */ }
+  setMode("login");
+})();
+</script>
+</body>
+</html>
